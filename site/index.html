@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hayalet: a macOS terminal for AI coding agents</title>
+<meta name="description" content="hayalet is an open-source macOS terminal for AI coding agents, built on libghostty.">
+<meta property="og:title" content="hayalet">
+<meta property="og:description" content="An open-source macOS terminal for AI coding agents, built on libghostty.">
+<meta property="og:image" content="https://altugsogutoglu.github.io/hayalet/icon.png">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<style>
+  :root {
+    --ink: #171c26;
+    --ink-raised: #1e2531;
+    --line: #2c3545;
+    --paper: #eef5fc;
+    --muted: #93a0b4;
+    --accent: #9fe8c4;
+    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--ink); color: var(--paper); font-family: var(--sans); line-height: 1.6; }
+  body { margin: 0; }
+  main { max-width: 44rem; margin: 0 auto; padding: 5rem 1.5rem 4rem; }
+  a { color: var(--paper); text-underline-offset: 0.2em; text-decoration-color: var(--muted); }
+  a:hover { text-decoration-color: var(--accent); }
+  a:focus-visible, .button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  header img { width: 88px; height: 88px; display: block; }
+  h1 { font-family: var(--mono); font-size: clamp(2.5rem, 9vw, 4rem); font-weight: 600; letter-spacing: -0.03em; margin: 1.5rem 0 0; line-height: 1.1; }
+  .tagline { font-size: 1.25rem; margin: 1rem 0 0; max-width: 32rem; }
+  .meaning { color: var(--muted); margin: 0.5rem 0 0; }
+
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 2rem 0 0; }
+  .button { font-family: var(--mono); font-size: 0.95rem; padding: 0.7rem 1.1rem; border-radius: 8px; border: 1px solid var(--line); text-decoration: none; }
+  .button.primary { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+  .button:hover { border-color: var(--accent); }
+
+  .terminal { margin: 3.5rem 0 0; border: 1px solid var(--line); border-radius: 12px; background: #0f1319; overflow: hidden; }
+  .terminal .bar { display: flex; gap: 7px; padding: 12px 14px; background: var(--ink-raised); border-bottom: 1px solid var(--line); }
+  .terminal .bar span { width: 11px; height: 11px; border-radius: 50%; background: var(--line); }
+  .terminal pre { margin: 0; padding: 1.1rem 1.25rem 1.4rem; font-family: var(--mono); font-size: 0.9rem; line-height: 1.7; overflow-x: auto; color: var(--paper); }
+  .terminal .dim { color: var(--muted); }
+  .terminal .ok { color: var(--accent); }
+  .cursor { display: inline-block; width: 0.6em; height: 1.15em; background: var(--paper); vertical-align: text-bottom; animation: blink 1.1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
+
+  section { margin: 4rem 0 0; }
+  h2 { font-family: var(--mono); font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 1rem; }
+  section p { margin: 0 0 1rem; max-width: 38rem; }
+  .status { border-left: 2px solid var(--accent); padding-left: 1rem; }
+  ul { padding-left: 1.1rem; margin: 0; max-width: 38rem; }
+  li { margin: 0 0 0.5rem; }
+  code { font-family: var(--mono); font-size: 0.9em; background: var(--ink-raised); padding: 0.1em 0.35em; border-radius: 4px; }
+  pre.block { font-family: var(--mono); font-size: 0.85rem; line-height: 1.7; background: #0f1319; border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.25rem; overflow-x: auto; margin: 0 0 1rem; }
+
+  footer { margin: 5rem 0 0; padding-top: 1.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="icon.svg" alt="hayalet logo: a ghost with a cursor cut into its hem">
+    <h1>hayalet</h1>
+    <p class="tagline">An open-source macOS terminal for AI coding agents, built on libghostty.</p>
+    <p class="meaning"><em>Hayalet</em> is Turkish for "ghost".</p>
+    <div class="actions">
+      <a class="button primary" href="https://github.com/altugsogutoglu/hayalet">View on GitHub</a>
+      <a class="button" href="#build">Build from source</a>
+    </div>
+  </header>
+
+  <div class="terminal" role="img" aria-label="Terminal showing hayalet being built from source">
+    <div class="bar"><span></span><span></span><span></span></div>
+<pre><span class="dim">~/hayalet $</span> scripts/build-ghostty.sh
+<span class="dim">GhosttyKit.xcframework</span> <span class="ok">built</span>
+<span class="dim">~/hayalet $</span> xcodegen generate &amp;&amp; xcodebuild -scheme Hayalet build
+<span class="ok">** BUILD SUCCEEDED **</span>
+<span class="dim">~/hayalet $</span> open hayalet.app <span class="cursor"></span></pre>
+  </div>
+
+  <section>
+    <h2>Status</h2>
+    <p class="status">Early scaffold. One window, one terminal surface. It renders and runs a shell; it is not ready for daily use and there are no downloads yet.</p>
+  </section>
+
+  <section>
+    <h2>What it is</h2>
+    <ul>
+      <li>A native Swift app. No Electron, no web view.</li>
+      <li>Ghostty's terminal core does the emulation and GPU rendering, through its C embedding API.</li>
+      <li>Ghostty is a pinned, unmodified submodule, so upstream fixes arrive with a version bump.</li>
+      <li>Reads your existing Ghostty config at <code>~/.config/ghostty/config</code>.</li>
+      <li>MIT licensed.</li>
+    </ul>
+  </section>
+
+  <section id="build">
+    <h2>Build from source</h2>
+    <p>You need Xcode with the Metal Toolchain, <a href="https://github.com/yonaskolb/XcodeGen">XcodeGen</a>, and the Zig version named in <code>vendor/ghostty/build.zig.zon</code>.</p>
+<pre class="block">git clone --recurse-submodules https://github.com/altugsogutoglu/hayalet.git
+cd hayalet
+scripts/build-ghostty.sh
+xcodegen generate
+xcodebuild -scheme Hayalet -configuration Debug -derivedDataPath build build
+open build/Build/Products/Debug/hayalet.app</pre>
+  </section>
+
+  <footer>
+    <a href="https://github.com/altugsogutoglu/hayalet">GitHub</a> ·
+    <a href="https://github.com/altugsogutoglu/hayalet/blob/main/LICENSE">MIT License</a> ·
+    Built on <a href="https://github.com/ghostty-org/ghostty">Ghostty</a> by Mitchell Hashimoto and contributors.
+  </footer>
+</main>
+</body>
+</html>
