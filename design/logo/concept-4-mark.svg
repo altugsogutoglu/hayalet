@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="172 172 680 680" role="img" aria-labelledby="title">
+  <title id="title">hayalet — Ghost window mark</title>
+  <path fill="currentColor" fill-rule="evenodd" d="M 194,334 Q 194,252 276,252 H 748 Q 830,252 830,334 V 690 Q 830,772 748,772 H 276 Q 194,772 194,690 Z M 295,323 V 381 H 353 V 323 Z M 375,323 V 381 H 433 V 323 Z M 356,657 L 430,615 L 509,671 L 583,615 L 668,657 V 561 C 668,476 600,425 512,425 C 424,425 356,476 356,561 Z"/>
+</svg>

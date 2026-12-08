@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-labelledby="title">
+  <title id="title">hayalet — Cursor hem app icon</title>
+  <path fill="#171c26" d="M 512,96 C 891,96 928,133 928,512 C 928,891 891,928 512,928 C 133,928 96,891 96,512 C 96,133 133,96 512,96 Z"/>
+  <path fill="#eef5fc" fill-rule="evenodd" d="M 256,730 V 488 C 256,345 370,264 512,264 C 654,264 768,345 768,488 V 730 H 662 V 650 H 556 V 730 H 474 L 365,633 Z"/>
+</svg>

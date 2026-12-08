@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-labelledby="title">
+  <title id="title">hayalet — Prompt apparition app icon</title>
+  <path fill="#171c26" d="M 512,96 C 891,96 928,133 928,512 C 928,891 891,928 512,928 C 133,928 96,891 96,512 C 96,133 133,96 512,96 Z"/>
+  <path fill="#eef5fc" fill-rule="evenodd" d="M 232,442 C 232,323 324,232 444,232 C 578,232 676,326 676,453 V 542 H 568 V 453 C 568,385 519,338 449,338 C 404,338 365,357 343,388 L 499,522 L 317,686 L 247,610 L 345,522 Z M 494,652 H 792 V 754 H 494 Z"/>
+</svg>
